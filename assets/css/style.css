@@ -65,9 +65,10 @@
   --djaou-accent: #f18717;
   --janjan-bg: #087a55;
   --janjan-ink: #f2fbf6;
-  --adjim-bg: #edf1f8;
-  --adjim-ink: #193564;
-  --adjim-accent: #ee7623;
+  /* ADJIM INNOV : couleurs de sa charte graphique (vert, orange, gris) */
+  --adjim-bg: #f1f6f3;
+  --adjim-ink: #005a36;
+  --adjim-accent: #ff7300;
 
   /* Typographie */
   --sans: "Poppins", "Segoe UI", system-ui, sans-serif;
@@ -451,9 +452,11 @@ main { position: relative; display: block; }
 /* ADJIM INNOV : bleu et orange du logo */
 .project--adjim { background: var(--adjim-bg); color: var(--adjim-ink); }
 .project--adjim .project__mark { background: #fff; }
-.project--adjim .project__mark > picture { width: min(100%, 280px); }
-.project--adjim .project__mark > picture img { width: 100%; aspect-ratio: 715 / 593; }
-.project--adjim .project__status { color: #a3470a; }
+/* Logo officiel horizontal, utilisé sans modification */
+.project--adjim .project__mark > img { width: min(100%, 320px); height: auto; aspect-ratio: 2668 / 848; }
+/* L'orange de la charte, réservé aux accents (le texte reste vert pour le contraste) */
+.project--adjim a { text-decoration-color: var(--adjim-accent); text-decoration-thickness: 2px; }
+.project--adjim .project__more > summary::after { border-color: var(--adjim-accent); }
 
 /* ---------- Réalisations ---------- */
 .works { display: grid; gap: clamp(64px, 8vw, 104px); }
@@ -638,8 +641,7 @@ main { position: relative; display: block; }
 .stages .is-done::after { opacity: 1; }
 .stages .is-current { opacity: 1; font-weight: 700; }
 .stages .is-current::before { width: 16px; height: 16px; top: -2px; left: -2px; border-width: 4px; }
-.project--djaou .stages .is-current::before, .project--adjim .stages .is-current::before { border-color: var(--djaou-accent); }
-.project--adjim .stages .is-current::before { border-color: var(--adjim-accent); }
+.project--djaou .stages .is-current::before { border-color: var(--djaou-accent); }
 .project--janjan .stages .is-current::before { border-color: #ffc83d; }
 
 /* Fiche resserrée : points clés, puis détail repliable */
@@ -893,7 +895,7 @@ main { position: relative; display: block; }
 
   .project { grid-template-columns: 1fr; min-height: 0; }
   .project__mark { min-height: 0; padding: 32px; }
-  .project--adjim .project__mark > picture { width: min(100%, 205px); }
+  .project--adjim .project__mark > img { width: min(100%, 240px); }
   .project__mark--phone { padding: 24px; }
   .phone { width: 150px; border-width: 6px; border-radius: 24px; }
   .project__facts { grid-template-columns: 1fr; gap: 14px; }
